@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samruddhi Barade 🌸 | Cloud & Software Engineer Portfolio</title>
+
+  <!-- Google Fonts: Fredoka (Cute Bubbly), Quicksand & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kawaii: {
+              bg: '#fff5f7',
+              card: '#ffffff',
+              pinkLight: '#ffe4ec',
+              pinkMedium: '#fbb6ce',
+              pink: '#ff7597',
+              pinkDark: '#e11d48',
+              lavender: '#f3e8ff',
+              lavenderDark: '#a855f7',
+              mint: '#dcfce7',
+              mintDark: '#10b981',
+              sky: '#e0f2fe',
+              skyDark: '#0284c7',
+              butter: '#fef3c7',
+              butterDark: '#f59e0b',
+              text: '#4a0e2e',
+              textMuted: '#831843'
+            }
+          },
+          fontFamily: {
+            bubbly: ['"Fredoka"', 'sans-serif'],
+            sans: ['"Quicksand"', 'sans-serif'],
+            mono: ['"Fira Code"', 'monospace']
+          },
+          boxShadow: {
+            'bubbly': '0 8px 24px -4px rgba(255, 117, 151, 0.22), 0 4px 12px -2px rgba(255, 117, 151, 0.12)',
+            'pop': '4px 4px 0px #ff7597',
+            'pop-sm': '2.5px 2.5px 0px #ff7597',
+            'pop-lg': '6px 6px 0px #e11d48',
+            'cloud': '0 15px 35px -5px rgba(244, 114, 182, 0.3)'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' }
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-14px) rotate(3deg)' }
+            },
+            wiggle: {
+              '0%, 100%': { transform: 'rotate(-3deg)' },
+              '50%': { transform: 'rotate(3deg)' }
+            },
+            heartbeat: {
+              '0%, 100%': { transform: 'scale(1)' },
+              '50%': { transform: 'scale(1.12)' }
+            },
+            sparkle: {
+              '0%, 100%': { opacity: 0.3, transform: 'scale(0.8)' },
+              '50%': { opacity: 1, transform: 'scale(1.2)' }
+            }
+          },
+          animation: {
+            'float': 'float 3.5s ease-in-out infinite',
+            'float-slow': 'floatSlow 5s ease-in-out infinite',
+            'wiggle': 'wiggle 2s ease-in-out infinite',
+            'heartbeat': 'heartbeat 1.5s ease-in-out infinite',
+            'sparkle': 'sparkle 2.5s ease-in-out infinite'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons & Canvas Confetti CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      background-color: #fff5f7;
+      background-image: 
+        radial-gradient(#fbb6ce 1.2px, transparent 1.2px), 
+        radial-gradient(#ffe4ec 1.2px, #fff5f7 1.2px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: #4a0e2e;
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #ffe4ec;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ff7597;
+      border-radius: 999px;
+      border: 2px solid #ffe4ec;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e11d48;
+    }
+
+    /* Washi Tape Accent */
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 110px;
+      height: 22px;
+      background: rgba(254, 240, 138, 0.85);
+      border: 1px dashed rgba(245, 158, 11, 0.4);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      z-index: 10;
+    }
+    .washi-tape-pink {
+      background: rgba(251, 182, 206, 0.85);
+      border: 1px dashed rgba(225, 29, 72, 0.4);
+    }
+    .washi-tape-mint {
+      background: rgba(187, 247, 208, 0.85);
+      border: 1px dashed rgba(16, 185, 129, 0.4);
+    }
+
+    /* Kawaii Jelly Bounce & Dynamic Interactions */
+    .kawaii-bounce {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    .kawaii-bounce:hover {
+      transform: translateY(-8px) scale(1.02);
+      animation: jelly 0.6s ease;
+      box-shadow: 0 16px 32px -4px rgba(255, 117, 151, 0.35);
+    }
+    @keyframes jelly {
+      0%, 100% { transform: translateY(-8px) scale(1.02); }
+      30% { transform: translateY(-8px) scale(0.98, 1.05); }
+      60% { transform: translateY(-8px) scale(1.04, 0.97); }
+      80% { transform: translateY(-8px) scale(0.99, 1.02); }
+    }
+
+    /* Washi Tape Animated Shimmer */
+    .washi-tape {
+      overflow: hidden;
+    }
+    .washi-tape::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+      animation: washiShimmer 3.5s infinite;
+    }
+    @keyframes washiShimmer {
+      0% { left: -100%; }
+      40%, 100% { left: 200%; }
+    }
+
+    /* Mouse Sparkle Trail */
+    .sparkle-trail {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99999;
+      font-size: 14px;
+      user-select: none;
+      transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.8s ease;
+    }
+
+    /* Gentle Floating Sakura Petals */
+    .sakura-petals-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      top: -30px;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.65;
+      animation: petalFall linear infinite;
+    }
+    @keyframes petalFall {
+      0% {
+        transform: translateY(0) rotate(0deg) translateX(0);
+        opacity: 0.7;
+      }
+      50% {
+        transform: translateY(50vh) rotate(180deg) translateX(45px);
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg) translateX(-35px);
+        opacity: 0;
+      }
+    }
+
+    /* Floating Cute Cloud Companion Mascot */
+    .companion-bob {
+      animation: companionFloat 3.5s ease-in-out infinite;
+    }
+    @keyframes companionFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    /* Ripple Effect on Click */
+    .click-heart-ripple {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%) scale(0.5);
+      animation: heartExpand 0.7s ease-out forwards;
+      font-size: 18px;
+    }
+    @keyframes heartExpand {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+    }
+
+    /* Sticker Border */
+    .sticker-border {
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 15px rgba(255, 117, 151, 0.35);
+    }
+
+    /* Tooltip */
+    [data-tooltip]:hover::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 120%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #4a0e2e;
+      color: #ffffff;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-family: 'Fredoka', sans-serif;
+      border-radius: 8px;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden selection:bg-pink-300 selection:text-pink-900">
+
+  <!-- FLOATING AUDIO / SPARKLE CONTROLS (Top Right) -->
+  <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+    <button id="soundToggleBtn" onclick="toggleCuteSound()" class="bg-white/90 backdrop-blur-md border-2 border-pink-300 text-pink-600 px-3 py-1.5 rounded-full font-bubbly text-xs font-bold shadow-bubbly hover:scale-105 active:scale-95 transition flex items-center gap-1.5" title="Toggle cute click sounds">
+      <span id="soundIcon">🔊</span>
+      <span class="hidden sm:inline" id="soundText">Cute Sounds: ON</span>
+    </button>
+    <button onclick="triggerConfetti()" class="bg-gradient-to-r from-pink-400 to-rose-400 text-white px-3.5 py-1.5 rounded-full font-bubbly text-xs font-bold shadow-bubbly hover:scale-110 active:scale-95 transition flex items-center gap-1">
+      <span>✨ Sparkles!</span>
+    </button>
+  </div>
+
+  <!-- AMBIENT FLOATING SAKURA PETALS & CLOUD BREEZE -->
+  <div class="sakura-petals-container">
+    <div class="petal text-pink-300 text-lg" style="left: 8%; animation-duration: 9s; animation-delay: 0s;">🌸</div>
+    <div class="petal text-pink-200 text-sm" style="left: 22%; animation-duration: 12s; animation-delay: 2s;">✨</div>
+    <div class="petal text-rose-300 text-base" style="left: 38%; animation-duration: 10s; animation-delay: 4s;">🌸</div>
+    <div class="petal text-pink-300 text-xs" style="left: 55%; animation-duration: 14s; animation-delay: 1s;">💖</div>
+    <div class="petal text-purple-200 text-base" style="left: 70%; animation-duration: 11s; animation-delay: 3s;">🌸</div>
+    <div class="petal text-pink-200 text-sm" style="left: 85%; animation-duration: 13s; animation-delay: 5s;">✨</div>
+    <div class="petal text-rose-200 text-lg" style="left: 92%; animation-duration: 9.5s; animation-delay: 2.5s;">🌸</div>
+  </div>
+
+  <!-- FLOATING DECORATIONS (Background Clouds & Stars) -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute top-12 left-6 text-pink-300/40 text-4xl animate-float-slow">☁️</div>
+    <div class="absolute top-48 right-12 text-pink-300/50 text-5xl animate-float">🌸</div>
+    <div class="absolute top-[45%] left-4 text-purple-300/40 text-3xl animate-wiggle">✨</div>
+    <div class="absolute top-[70%] right-8 text-pink-300/40 text-4xl animate-float-slow">🎀</div>
+    <div class="absolute bottom-12 left-10 text-pink-400/30 text-5xl animate-float">☁️</div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="sticky top-4 z-40 max-w-4xl mx-auto px-4">
+    <nav class="bg-white/85 backdrop-blur-lg border-3 border-pink-300/80 rounded-full px-4 sm:px-6 py-2.5 shadow-bubbly flex items-center justify-between">
+      <!-- Logo / Name -->
+      <a href="#hero" class="flex items-center gap-2 group">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-pink-400 via-rose-300 to-amber-200 flex items-center justify-center text-lg shadow-inner group-hover:scale-110 transition">
+          ☁️
+        </div>
+        <div>
+          <span class="font-bubbly font-bold text-base sm:text-lg text-pink-700 tracking-wide flex items-center gap-1">
+            Samruddhi<span class="text-rose-400">.cloud</span> 🌸
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="hidden md:flex items-center gap-1.5 font-bubbly text-xs font-semibold text-pink-900">
+        <a href="#about" class="px-3 py-1.5 rounded-full hover:bg-pink-100/70 transition">🎀 About</a>
+        <a href="#projects" class="px-3 py-1.5 rounded-full hover:bg-pink-100/70 transition">📁 Projects</a>
+        <a href="#certificates" class="px-3 py-1.5 rounded-full hover:bg-pink-100/70 transition">📜 Certificates</a>
+        <a href="#education" class="px-3 py-1.5 rounded-full hover:bg-pink-100/70 transition">🎓 Education</a>
+        <a href="#contact" class="px-3.5 py-1.5 bg-pink-400 hover:bg-pink-500 text-white rounded-full shadow-pop-sm transition hover:scale-105">💌 Feedback</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button onclick="toggleMobileMenu()" class="md:hidden p-1.5 text-pink-700 hover:bg-pink-100 rounded-full">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </nav>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden mt-2 bg-white/95 backdrop-blur-xl border-2 border-pink-300 rounded-3xl p-4 shadow-bubbly space-y-2 text-center font-bubbly text-sm">
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-pink-900 hover:bg-pink-50 rounded-xl">🎀 About Me</a>
+      <a href="#projects" onclick="toggleMobileMenu()" class="block py-2 text-pink-900 hover:bg-pink-50 rounded-xl">📁 Featured Projects</a>
+      <a href="#certificates" onclick="toggleMobileMenu()" class="block py-2 text-pink-900 hover:bg-pink-50 rounded-xl">📜 Certificates</a>
+      <a href="#education" onclick="toggleMobileMenu()" class="block py-2 text-pink-900 hover:bg-pink-50 rounded-xl">🎓 Education</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 text-white bg-pink-500 rounded-xl shadow-md">💌 Feedback</a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 py-8 space-y-20">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="pt-6 sm:pt-12 text-center space-y-8">
+      <!-- Status Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-white border-2 border-pink-300 rounded-full shadow-pop-sm text-xs font-bubbly font-bold text-pink-700 animate-float">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 -ml-4"></span>
+        <span>Available for Internships & Cloud Roles! ✨</span>
+      </div>
+
+      <!-- Mascot & Avatar Cloud Card -->
+      <div class="relative max-w-xs mx-auto">
+        <!-- Cute Floating Cloud Card -->
+        <div class="bg-gradient-to-br from-white via-pink-50 to-rose-100 border-4 border-pink-300 p-6 rounded-3xl shadow-bubbly relative">
+          <!-- Washi tape at top -->
+          <div class="washi-tape washi-tape-pink"></div>
+
+          <!-- Avatar Display Area: Real Photo with Mascot Toggle -->
+          <div class="relative w-40 h-44 mx-auto rounded-2xl bg-white p-1.5 border-3 border-pink-300 shadow-inner group">
+            <!-- Real Photo (Default) -->
+            <div id="avatarRealPhoto" class="w-full h-full rounded-xl overflow-hidden bg-pink-100 relative">
+              <img src="assets/samruddhi-profile.jpg" alt="Samruddhi Barade" class="w-full h-full object-cover object-top hover:scale-105 transition duration-300" />
+            </div>
+
+            <!-- Cute Mascot (Toggleable) -->
+            <div id="avatarMascot" class="hidden w-full h-full rounded-xl overflow-hidden bg-gradient-to-tr from-pink-300 via-purple-200 to-amber-100 p-1 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+                <path d="M25 45 C20 80, 25 105, 38 110 C50 115, 70 115, 82 110 C95 105, 100 80, 95 45 Z" fill="#6b21a8" />
+                <circle cx="28" cy="30" r="14" fill="#a855f7" />
+                <circle cx="28" cy="30" r="8" fill="#f472b6" />
+                <circle cx="92" cy="30" r="14" fill="#a855f7" />
+                <circle cx="92" cy="30" r="8" fill="#f472b6" />
+                <ellipse cx="60" cy="55" rx="32" ry="28" fill="#ffedd5" />
+                <path d="M30 40 Q60 55 90 40 Q60 22 30 40 Z" fill="#7e22ce" />
+                <circle cx="40" cy="62" r="5" fill="#f43f5e" opacity="0.45" />
+                <circle cx="80" cy="62" r="5" fill="#f43f5e" opacity="0.45" />
+                <circle cx="46" cy="54" r="4.5" fill="#3b0764" />
+                <circle cx="47.5" cy="52.5" r="1.5" fill="#ffffff" />
+                <circle cx="74" cy="54" r="4.5" fill="#3b0764" />
+                <circle cx="75.5" cy="52.5" r="1.5" fill="#ffffff" />
+                <path d="M54 62 Q60 67 66 62" stroke="#be185d" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <rect x="36" y="48" width="18" height="12" rx="4" fill="none" stroke="#db2777" stroke-width="2" />
+                <rect x="66" y="48" width="18" height="12" rx="4" fill="none" stroke="#db2777" stroke-width="2" />
+                <line x1="54" y1="54" x2="66" y2="54" stroke="#db2777" stroke-width="2" />
+                <path d="M32 82 C35 74, 50 72, 60 72 C70 72, 85 74, 88 82 L94 115 L26 115 Z" fill="#f472b6" />
+                <path d="M54 90 Q50 90 49 93 Q46 93 46 96 Q46 100 50 100 L70 100 Q74 100 74 96 Q74 93 71 93 Q70 90 66 90 Q62 88 58 90 Z" fill="#ffffff" />
+              </svg>
+            </div>
+
+            <!-- Cute Ribbon on top -->
+            <div class="absolute -top-3 -right-3 text-2xl animate-heartbeat">🎀</div>
+            <!-- Sparkle on bottom -->
+            <div class="absolute -bottom-2 -left-2 text-xl animate-wiggle">✨</div>
+          </div>
+
+          <!-- Mascot / Real Photo Toggle Pill -->
+          <div class="mt-2.5 flex justify-center">
+            <button onclick="toggleAvatarView()" class="px-2.5 py-1 bg-pink-100 hover:bg-pink-200 border border-pink-300 rounded-full text-[10px] font-bubbly font-bold text-pink-700 transition flex items-center gap-1 shadow-sm">
+              <span id="avatarToggleLabel">Switch to Cartoon 🎨</span>
+            </button>
+          </div>
+
+          <div class="mt-2">
+            <h3 class="font-bubbly font-bold text-lg text-pink-900">Samruddhi Barade</h3>
+            <p class="text-xs font-mono font-semibold text-pink-600">Cloud Computing • MIT ADT 🌸</p>
+          </div>
+        </div>
+
+        <!-- Floating Sticker Badges Around Avatar -->
+        <div class="absolute -top-4 -left-6 bg-white border-2 border-pink-400 px-3 py-1 rounded-2xl shadow-pop text-[11px] font-bubbly font-bold text-pink-700 animate-float flex items-center gap-1">
+          <span>☁️ Cloud & AWS</span>
+        </div>
+        <div class="absolute top-16 -right-10 bg-amber-100 border-2 border-amber-400 px-2.5 py-1 rounded-2xl shadow-pop text-[11px] font-bubbly font-bold text-amber-800 animate-float-slow flex items-center gap-1">
+          <span>🏛️ MIT ADT</span>
+        </div>
+        <div class="absolute -bottom-3 -left-4 bg-purple-100 border-2 border-purple-400 px-3 py-1 rounded-2xl shadow-pop text-[11px] font-bubbly font-bold text-purple-800 animate-float flex items-center gap-1">
+          <span>⚡ Docker & K8s</span>
+        </div>
+      </div>
+
+      <!-- Main Heading & Tagline -->
+      <div class="max-w-2xl mx-auto space-y-4">
+        <h1 class="text-3xl sm:text-5xl font-bubbly font-extrabold text-pink-900 leading-tight">
+          Designing Resilient Clouds & <span class="text-pink-500 underline decoration-wavy decoration-pink-300">Adorable Code</span> 🌸✨
+        </h1>
+
+        <!-- Cute Dynamic Typewriter Subheading -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-white/90 border-2 border-pink-300 rounded-full shadow-pop-sm font-bubbly text-xs sm:text-sm font-bold text-pink-800">
+          <span class="text-pink-500">🌸 Passionate:</span>
+          <span id="typewriterText" class="text-rose-600 font-extrabold border-r-2 border-rose-400 pr-1 animate-pulse">Cloud Computing Specialist ☁️</span>
+        </div>
+        <p class="text-base sm:text-lg text-pink-950 font-medium leading-relaxed">
+          Hello! I'm <strong class="text-pink-600 font-bubbly">Samruddhi</strong>, a 3rd-year <span class="bg-pink-100 border-b-2 border-pink-400 px-1 font-semibold">Computer Engineering student</span> specializing in <span class="bg-amber-100 border-b-2 border-amber-400 px-1 font-semibold">Cloud Computing</span> at <strong class="text-pink-700">MIT ADT University</strong>. Passionate about technology, resilient cloud architecture, and adorable web design. Always curious, always learning! 🚀🌸
+        </p>
+      </div>
+
+      <!-- Call To Action Buttons -->
+      <div class="flex flex-wrap justify-center items-center gap-4 pt-2">
+        <a href="#projects" class="px-6 py-3.5 bg-gradient-to-r from-pink-500 to-rose-400 text-white rounded-full font-bubbly font-bold text-sm shadow-pop hover:scale-105 active:scale-95 transition flex items-center gap-2">
+          <span>🎀 Explore My Projects</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#certificates" class="px-6 py-3.5 bg-gradient-to-r from-amber-400 to-rose-400 text-white rounded-full font-bubbly font-bold text-sm shadow-pop hover:scale-105 active:scale-95 transition flex items-center gap-2">
+          <span>📜 My Certificates</span>
+        </a>
+
+      </div>
+
+      <!-- Social Quick Links with Official Logos & Guaranteed Email Opening -->
+      <div class="flex flex-wrap justify-center items-center gap-3 pt-3">
+        <!-- GitHub Button with Official Octocat SVG -->
+        <a href="https://github.com/SamruddhiBarade" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white hover:bg-pink-50 border-2 border-pink-300 rounded-full flex items-center gap-2 text-pink-900 font-bubbly text-xs font-bold shadow-pop-sm hover:scale-105 active:scale-95 transition" title="GitHub: @SamruddhiBarade">
+          <svg class="w-5 h-5 text-gray-900 fill-current" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <!-- LinkedIn Button with Official 'in' SVG -->
+        <a href="https://www.linkedin.com/in/samruddhi-barade-b34b85290" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white hover:bg-pink-50 border-2 border-pink-300 rounded-full flex items-center gap-2 text-pink-900 font-bubbly text-xs font-bold shadow-pop-sm hover:scale-105 active:scale-95 transition" title="LinkedIn: samruddhi-barade">
+          <svg class="w-5 h-5 text-[#0A66C2] fill-current" viewBox="0 0 24 24">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 0 0 1.64-1.64c0-.91-.73-1.64-1.64-1.64a1.64 1.64 0 0 0-1.64 1.64c0 .91.73 1.64 1.64 1.64m1.4 9.74v-8.37H5.06v8.37h2.8z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <!-- Direct Email Button: Opens Gmail Web Compose immediately & Copies Email -->
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=samruddhib111@gmail.com&su=Hello%20Samruddhi!" target="_blank" rel="noopener noreferrer" onclick="openDirectEmail(event)" class="px-4 py-2 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white rounded-full flex items-center gap-2 font-bubbly text-xs font-bold shadow-pop-sm hover:scale-105 active:scale-95 transition" title="Send Email to samruddhib111@gmail.com">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          <span>Email Me 💌</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ABOUT ME (SCRAPBOOK & POLAROID CARDS) -->
+    <section id="about" class="space-y-6">
+      <div class="text-center space-y-2">
+        <span class="font-mono text-xs font-bold text-pink-600 bg-pink-100 px-3 py-1 rounded-full border border-pink-300">🎀 ABOUT THE CREATOR</span>
+        <h2 class="text-2xl sm:text-4xl font-bubbly font-extrabold text-pink-900">Who is Samruddhi? 🌸</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: My Story -->
+        <div class="md:col-span-2 bg-white border-3 border-pink-300 p-6 sm:p-8 rounded-3xl shadow-bubbly space-y-4 relative">
+          <div class="washi-tape washi-tape-pink"></div>
+          <h3 class="font-bubbly font-bold text-xl text-pink-900 flex items-center gap-2">
+            <span>✨ The Story So Far</span>
+          </h3>
+          <p class="text-pink-950 font-medium leading-relaxed">
+            Hi! I'm <strong class="text-pink-600 font-bubbly">Samruddhi</strong>, a third-year <strong>Computer Engineering student</strong> specializing in <strong>Cloud Computing at MIT ADT University</strong>. I'm passionate about technology, cloud computing, and web designing.
+          </p>
+          <p class="text-pink-950 font-medium leading-relaxed">
+            I love exploring new technologies, learning new skills, and turning creative ideas into practical solutions. Whether I'm provisioning secure AWS cloud infrastructure, writing clean backend scripts, or designing delightful web interfaces — I am <strong class="text-pink-600 font-bubbly">always curious, always learning! 🚀✨</strong>
+          </p>
+
+          <!-- Quick Fact Pills -->
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3 py-1 bg-pink-100 border border-pink-300 text-pink-800 rounded-full text-xs font-bold font-bubbly">🎓 3rd Year Computer Engineering</span>
+            <span class="px-3 py-1 bg-rose-100 border border-rose-300 text-rose-800 rounded-full text-xs font-bold font-bubbly">🏛️ MIT ADT University</span>
+            <span class="px-3 py-1 bg-amber-100 border border-amber-300 text-amber-900 rounded-full text-xs font-bold font-bubbly">☁️ Cloud Computing Spec.</span>
+            <span class="px-3 py-1 bg-purple-100 border border-purple-300 text-purple-900 rounded-full text-xs font-bold font-bubbly">🎨 Web Designing & Dev</span>
+            <span class="px-3 py-1 bg-emerald-100 border border-emerald-300 text-emerald-900 rounded-full text-xs font-bold font-bubbly">🐍 Python & AWS</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Core Technical Skills (HTML, CSS, AWS, DOCKER, KUBERNETES, PYTHON, SQL, GIT) -->
+        <div class="bg-white border-3 border-pink-300 p-6 rounded-3xl shadow-bubbly text-center space-y-4 relative flex flex-col justify-between">
+          <div class="washi-tape"></div>
+          <div class="space-y-3">
+            <div class="w-14 h-14 bg-gradient-to-tr from-pink-200 to-rose-200 rounded-2xl mx-auto flex items-center justify-center text-2xl shadow-inner animate-wiggle">
+              🌟
+            </div>
+            <h4 class="font-bubbly font-bold text-pink-900 text-lg">Core Skills & Tech 💻✨</h4>
+            
+            <!-- Exact requested technologies -->
+            <div class="grid grid-cols-2 gap-2 text-left pt-1">
+              <div class="flex items-center gap-1.5 px-3 py-2 bg-pink-50 border border-pink-200 rounded-2xl text-xs font-bubbly font-bold text-pink-900 hover:scale-105 transition shadow-sm">
+                <span>🌐</span> <span>HTML</span>
+              </div>
+              <div class="flex items-center gap-1.5 px-3 py-2 bg-rose-50 border border-rose-200 rounded-2xl text-xs font-bubbly font-bold text-rose-900 hover:scale-105 transition shadow-sm">
+                <span>🎨</span> <span>CSS</span>
+              </div>
+              <div class="flex items-center gap-1.5 px-3 py-2 bg-amber-50 border border-amber-200 rounded-2xl text-xs font-bubbly font-bold text-amber-900 hover:scale-105 transition shadow-sm">
+                <span>☁️</span> <span>AWS</span>
+              </div>
+              <div class="flex items-center gap-1.5 px-3 py-2 bg-blue-50 border border-blue-200 rounded-2xl text-xs font-bubbly font-bold text-blue-900 hover:scale-105 transition shadow-sm">
+                <span>🐳</span> <span>DOCKER</span>
+              </div>
+              <div class="flex items-center gap-1.5 px-3 py-2 bg-purple-50 border border-purple-200 rounded-2xl text-xs font-bubbly font-bold text-purple-900 hover:scale-105 transition shadow-sm">
+                <span>⎈</span> <span>KUBERNETES</span>
+              </div>
+              <div class="flex items-center gap-1.5 px-3 py-2 bg-emerald-50 border border-emerald-200 rounded-2xl text-xs font-bubbly font-bold text-emerald-900 hover:scale-105 transition shadow-sm">
+                <span>🐍</span> <span>PYTHON</span>
+              </div>
+              <div class="flex items-center gap-1.5 px-3 py-2 bg-indigo-50 border border-indigo-200 rounded-2xl text-xs font-bubbly font-bold text-indigo-900 hover:scale-105 transition shadow-sm">
+                <span>🗄️</span> <span>SQL</span>
+              </div>
+              <div class="flex items-center gap-1.5 px-3 py-2 bg-gray-50 border border-gray-300 rounded-2xl text-xs font-bubbly font-bold text-gray-900 hover:scale-105 transition shadow-sm">
+                <span>🐙</span> <span>GIT</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t-2 border-pink-100">
+            <div class="text-[11px] font-mono text-pink-600 font-bold">📍 MIT ADT University • Open to Opportunities 🌏</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section id="projects" class="space-y-8">
+      <div class="text-center space-y-2">
+        <span class="font-mono text-xs font-bold text-rose-600 bg-rose-100 px-3 py-1 rounded-full border border-rose-300">🎀 HANDMADE WORKS</span>
+        <h2 class="text-2xl sm:text-4xl font-bubbly font-extrabold text-pink-900">Featured Projects 📁✨</h2>
+        <p class="text-sm font-medium text-pink-900 max-w-lg mx-auto">Real software engineering projects combining systems knowledge, cloud, and modern design.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- PROJECT 1: OS VIRTUAL LAB -->
+        <div class="bg-white border-3 border-pink-300 rounded-3xl p-6 sm:p-7 shadow-bubbly space-y-4 kawaii-bounce transition relative flex flex-col justify-between">
+          <div class="washi-tape washi-tape-pink"></div>
+          
+          <div class="space-y-3">
+            <div class="flex justify-between items-start">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-400 to-pink-400 text-white flex items-center justify-center text-2xl shadow-md">
+                ⚡
+              </div>
+              <span class="px-3 py-1 bg-emerald-100 border border-emerald-300 text-emerald-800 rounded-full font-bubbly font-bold text-xs">
+                ⭐ Flagship Project
+              </span>
+            </div>
+
+            <h3 class="text-xl font-bubbly font-bold text-pink-900">
+              OS Virtual Lab — Interactive Learning Platform
+            </h3>
+
+            <p class="text-xs sm:text-sm font-medium text-pink-950 leading-relaxed">
+              Full-stack educational simulation platform featuring 10 interactive operating systems modules. 
+              Students simulate CPU Scheduling, Banker's Deadlock Avoidance, Page Replacement, and Disk Algorithms with custom values, 
+              interactive CLI terminal, 50-question quiz engine, and course completion verified certificates.
+            </p>
+
+            <!-- Tech Tags -->
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[10px] font-mono font-bold bg-pink-100 text-pink-800 px-2 py-0.5 rounded-full border border-pink-300">React 18</span>
+              <span class="text-[10px] font-mono font-bold bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full border border-purple-300">Python Flask</span>
+              <span class="text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-300">MongoDB Atlas</span>
+              <span class="text-[10px] font-mono font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full border border-amber-300">Tailwind CSS</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t-2 border-pink-100 flex items-center justify-between">
+            <span class="text-xs font-bubbly font-bold text-pink-700">10 Complete OS Modules</span>
+            <div class="flex items-center gap-2">
+              <a href="https://github.com/SamruddhiBarade/OS-Vlab" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-gray-900 hover:bg-black text-white rounded-full font-bubbly font-bold text-xs shadow-pop-sm transition flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub ➔</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 2: FARMER-WORKER PORTAL -->
+        <div class="bg-white border-3 border-emerald-300 rounded-3xl p-6 sm:p-7 shadow-bubbly space-y-4 kawaii-bounce transition relative flex flex-col justify-between">
+          <div class="washi-tape washi-tape-mint"></div>
+          
+          <div class="space-y-3">
+            <div class="flex justify-between items-start">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-400 to-teal-400 text-white flex items-center justify-center text-2xl shadow-md">
+                🌾
+              </div>
+              <span class="px-3 py-1 bg-emerald-100 border border-emerald-300 text-emerald-800 rounded-full font-bubbly font-bold text-xs">
+                Community & AgriTech
+              </span>
+            </div>
+
+            <h3 class="text-xl font-bubbly font-bold text-pink-900">
+              Farmer-Worker Portal — Agricultural Platform
+            </h3>
+
+            <p class="text-xs sm:text-sm font-medium text-pink-950 leading-relaxed">
+              Full-stack community web portal designed to bridge the communication and hiring gap between agricultural landholders (farmers) 
+              and daily-wage workers. Features transparent job listings, skill-matching, labor request management, and direct communication to empower rural economies.
+            </p>
+
+            <!-- Tech Tags -->
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-300">Python Flask</span>
+              <span class="text-[10px] font-mono font-bold bg-pink-100 text-pink-800 px-2 py-0.5 rounded-full border border-pink-300">HTML5 & CSS3</span>
+              <span class="text-[10px] font-mono font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full border border-blue-300">MySQL Database</span>
+              <span class="text-[10px] font-mono font-bold bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full border border-purple-300">Full Stack</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t-2 border-emerald-100 flex items-center justify-between">
+            <span class="text-xs font-bubbly font-bold text-emerald-800">Agricultural Workforce</span>
+            <div class="flex items-center gap-2">
+              <a href="https://github.com/SamruddhiBarade/Farmer-Worker-Portal" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-gray-900 hover:bg-black text-white rounded-full font-bubbly font-bold text-xs shadow-pop-sm transition flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub ➔</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CERTIFICATES & HONORS SECTION -->
+    <section id="certificates" class="space-y-8">
+      <div class="text-center space-y-2">
+        <span class="font-mono text-xs font-bold text-amber-600 bg-amber-100 px-3 py-1 rounded-full border border-amber-300">📜 VERIFIED CREDENTIALS</span>
+        <h2 class="text-2xl sm:text-4xl font-bubbly font-extrabold text-pink-900">Certificates & Achievements 🎓✨</h2>
+        <p class="text-sm font-medium text-pink-900 max-w-xl mx-auto">
+          Industry-recognized certifications in Cloud & DevOps, Computer Networking, Operating Systems, and Modern Web Development. Click any certificate to view in high resolution!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- CERTIFICATE: AWS CLOUD PRACTITIONER ESSENTIALS -->
+        <div onclick="openCertModal('assets/cert-aws-cloud-practitioner.jpg', 'AWS Cloud Practitioner Essentials', 'Amazon Web Services (AWS) & Coursera • Nov 2026', 'https://coursera.org/verify/Y3U35M38SEEF')" class="bg-white border-3 border-amber-400 rounded-3xl p-5 shadow-bubbly space-y-3 cursor-pointer kawaii-bounce transition relative group flex flex-col justify-between">
+          <div class="washi-tape washi-tape-pink"></div>
+          
+          <div class="space-y-3">
+            <div class="relative h-44 rounded-2xl overflow-hidden border-2 border-amber-200 bg-amber-50 group-hover:shadow-md transition">
+              <img src="assets/cert-aws-cloud-practitioner.jpg" alt="AWS Cloud Practitioner Essentials - Amazon Web Services" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
+              <div class="absolute inset-0 bg-amber-900/10 group-hover:bg-transparent transition"></div>
+              <div class="absolute bottom-2 right-2 bg-amber-600/90 backdrop-blur-sm text-white px-2 py-0.5 rounded-full text-[10px] font-bubbly font-bold flex items-center gap-1 shadow">
+                <span>🔍 Click to View</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono font-bold text-amber-800 mb-1">
+                <span class="bg-amber-100 px-2 py-0.5 rounded-full border border-amber-400">☁️ Official AWS</span>
+                <span>Nov 21, 2026</span>
+              </div>
+              <h3 class="font-bubbly font-bold text-base text-pink-900 group-hover:text-amber-700 transition leading-snug">
+                AWS Cloud Practitioner Essentials
+              </h3>
+              <p class="text-[11px] font-medium text-pink-950 mt-1">
+                Amazon Web Services (AWS) & Coursera. Core AWS Cloud architecture, EC2 compute, VPC networking, security, IAM roles, and cloud scalability.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-amber-100 flex items-center justify-between text-[11px] font-bubbly font-bold text-amber-800">
+            <span>Amazon Web Services</span>
+            <a href="https://coursera.org/verify/Y3U35M38SEEF" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2.5 py-0.5 bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 rounded-full font-bold flex items-center gap-1 transition">
+              Verify Credential ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- CERTIFICATE 1: DOCKER & KUBERNETES MASTERCLASS -->
+        <div onclick="openCertModal('assets/cert-docker-kubernetes.jpg', 'Docker and Kubernetes Masterclass: From Beginner to Advanced', 'Coursera & Packt (4 Courses Specialization) • Oct 2026', 'https://www.coursera.org/account/accomplishments/specialization/5RTCMTQHJVUB?utm_source=android&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=s12n')" class="bg-white border-3 border-purple-300 rounded-3xl p-5 shadow-bubbly space-y-3 cursor-pointer kawaii-bounce transition relative group flex flex-col justify-between">
+          <div class="washi-tape washi-tape-pink"></div>
+          
+          <div class="space-y-3">
+            <div class="relative h-44 rounded-2xl overflow-hidden border-2 border-purple-100 bg-purple-50 group-hover:shadow-md transition">
+              <img src="assets/cert-docker-kubernetes.jpg" alt="Docker and Kubernetes Masterclass" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
+              <div class="absolute inset-0 bg-purple-900/10 group-hover:bg-transparent transition"></div>
+              <div class="absolute bottom-2 right-2 bg-purple-600/90 backdrop-blur-sm text-white px-2 py-0.5 rounded-full text-[10px] font-bubbly font-bold flex items-center gap-1 shadow">
+                <span>🔍 Click to View</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono font-bold text-purple-700 mb-1">
+                <span class="bg-purple-100 px-2 py-0.5 rounded-full border border-purple-300">☁️ Cloud & DevOps</span>
+                <span>Oct 27, 2026</span>
+              </div>
+              <h3 class="font-bubbly font-bold text-base text-pink-900 group-hover:text-purple-700 transition leading-snug">
+                Docker & Kubernetes Masterclass: Beginner to Advanced
+              </h3>
+              <p class="text-[11px] font-medium text-pink-950 mt-1">
+                Packt & Coursera 4-Course Specialization. Containerization, Docker CLI, Kubernetes orchestration, and Google GKE deployments.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-purple-100 flex items-center justify-between text-[11px] font-bubbly font-bold text-purple-700">
+            <span>Packt / Coursera</span>
+            <a href="https://www.coursera.org/account/accomplishments/specialization/5RTCMTQHJVUB?utm_source=android&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=s12n" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2.5 py-0.5 bg-purple-100 hover:bg-purple-200 border border-purple-300 text-purple-900 rounded-full font-bold flex items-center gap-1 transition">
+              Verify Credential ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- CERTIFICATE 2: GOOGLE NETWORKING -->
+        <div onclick="openCertModal('assets/cert-computer-networking.jpg', 'The Bits and Bytes of Computer Networking', 'Google / Coursera • Dec 2025', 'https://www.coursera.org/account/accomplishments/verify/76FK3SQ4YTF0?utm_source=android&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course')" class="bg-white border-3 border-blue-300 rounded-3xl p-5 shadow-bubbly space-y-3 cursor-pointer kawaii-bounce transition relative group flex flex-col justify-between">
+          <div class="washi-tape"></div>
+          
+          <div class="space-y-3">
+            <div class="relative h-44 rounded-2xl overflow-hidden border-2 border-blue-100 bg-blue-50 group-hover:shadow-md transition">
+              <img src="assets/cert-computer-networking.jpg" alt="The Bits and Bytes of Computer Networking - Google" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
+              <div class="absolute inset-0 bg-blue-900/10 group-hover:bg-transparent transition"></div>
+              <div class="absolute bottom-2 right-2 bg-blue-600/90 backdrop-blur-sm text-white px-2 py-0.5 rounded-full text-[10px] font-bubbly font-bold flex items-center gap-1 shadow">
+                <span>🔍 Click to View</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono font-bold text-blue-700 mb-1">
+                <span class="bg-blue-100 px-2 py-0.5 rounded-full border border-blue-300">🌐 Networking</span>
+                <span>Dec 29, 2025</span>
+              </div>
+              <h3 class="font-bubbly font-bold text-base text-pink-900 group-hover:text-blue-700 transition leading-snug">
+                The Bits & Bytes of Computer Networking
+              </h3>
+              <p class="text-[11px] font-medium text-pink-950 mt-1">
+                Google & Coursera. TCP/IP 5-layer model, IP addressing & subnetting, DNS, routing protocols, and cloud network fundamentals.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-blue-100 flex items-center justify-between text-[11px] font-bubbly font-bold text-blue-700">
+            <span>Google Career</span>
+            <a href="https://www.coursera.org/account/accomplishments/verify/76FK3SQ4YTF0?utm_source=android&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2.5 py-0.5 bg-blue-100 hover:bg-blue-200 border border-blue-300 text-blue-900 rounded-full font-bold flex items-center gap-1 transition">
+              Verify Credential ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- CERTIFICATE 3: CISCO NETWORKING BASICS (MIT ADT) -->
+        <div onclick="openCertModal('assets/cert-cisco-networking.jpg', 'Networking Basics', 'Cisco Networking Academy / MIT ADT University • Apr 2026')" class="bg-white border-3 border-emerald-300 rounded-3xl p-5 shadow-bubbly space-y-3 cursor-pointer kawaii-bounce transition relative group flex flex-col justify-between">
+          <div class="washi-tape washi-tape-mint"></div>
+          
+          <div class="space-y-3">
+            <div class="relative h-44 rounded-2xl overflow-hidden border-2 border-emerald-100 bg-emerald-50 group-hover:shadow-md transition">
+              <img src="assets/cert-cisco-networking.jpg" alt="Networking Basics - Cisco Academy & MIT ADT" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
+              <div class="absolute inset-0 bg-emerald-900/10 group-hover:bg-transparent transition"></div>
+              <div class="absolute bottom-2 right-2 bg-emerald-600/90 backdrop-blur-sm text-white px-2 py-0.5 rounded-full text-[10px] font-bubbly font-bold flex items-center gap-1 shadow">
+                <span>🔍 Click to View</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono font-bold text-emerald-700 mb-1">
+                <span class="bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300">🏛️ Cisco & MIT ADT</span>
+                <span>Apr 23, 2026</span>
+              </div>
+              <h3 class="font-bubbly font-bold text-base text-pink-900 group-hover:text-emerald-700 transition leading-snug">
+                Cisco Networking Basics
+              </h3>
+              <p class="text-[11px] font-medium text-pink-950 mt-1">
+                Offered by MIT ADT University via Cisco Networking Academy. LAN architecture, Ethernet protocols, packet routing, and network hardware.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-emerald-100 flex items-center justify-between text-[11px] font-bubbly font-bold text-emerald-700">
+            <span>Cisco Academy</span>
+            <span class="text-rose-500">Verified ➔</span>
+          </div>
+        </div>
+
+        <!-- CERTIFICATE 4: CISCO OPERATING SYSTEMS BASICS -->
+        <div onclick="openCertModal('assets/cert-cisco-os.jpg', 'Operating Systems Basics', 'Cisco Networking Academy • Apr 2026')" class="bg-white border-3 border-amber-300 rounded-3xl p-5 shadow-bubbly space-y-3 cursor-pointer kawaii-bounce transition relative group flex flex-col justify-between">
+          <div class="washi-tape"></div>
+          
+          <div class="space-y-3">
+            <div class="relative h-44 rounded-2xl overflow-hidden border-2 border-amber-100 bg-amber-50 group-hover:shadow-md transition">
+              <img src="assets/cert-cisco-os.jpg" alt="Operating Systems Basics - Cisco Academy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
+              <div class="absolute inset-0 bg-amber-900/10 group-hover:bg-transparent transition"></div>
+              <div class="absolute bottom-2 right-2 bg-amber-600/90 backdrop-blur-sm text-white px-2 py-0.5 rounded-full text-[10px] font-bubbly font-bold flex items-center gap-1 shadow">
+                <span>🔍 Click to View</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono font-bold text-amber-700 mb-1">
+                <span class="bg-amber-100 px-2 py-0.5 rounded-full border border-amber-300">⚙️ Systems & OS</span>
+                <span>Apr 24, 2026</span>
+              </div>
+              <h3 class="font-bubbly font-bold text-base text-pink-900 group-hover:text-amber-700 transition leading-snug">
+                Cisco Operating Systems Basics
+              </h3>
+              <p class="text-[11px] font-medium text-pink-950 mt-1">
+                Cisco Networking Academy. Operating system core architecture, kernel operations, multi-threading, memory scheduling, and storage hierarchies.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-amber-100 flex items-center justify-between text-[11px] font-bubbly font-bold text-amber-700">
+            <span>Cisco Academy</span>
+            <span class="text-rose-500">Verified ➔</span>
+          </div>
+        </div>
+
+        <!-- CERTIFICATE 5: HTML, CSS & JAVASCRIPT FOR WEB DEVELOPERS -->
+        <div onclick="openCertModal('assets/cert-html-css-js.jpg', 'HTML, CSS, and Javascript for Web Developers', 'Johns Hopkins University / Coursera • Dec 2025', 'https://www.coursera.org/account/accomplishments/verify/CQ4LW6BOFDXX?utm_source=android&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course')" class="bg-white border-3 border-pink-300 rounded-3xl p-5 shadow-bubbly space-y-3 cursor-pointer kawaii-bounce transition relative group flex flex-col justify-between">
+          <div class="washi-tape washi-tape-pink"></div>
+          
+          <div class="space-y-3">
+            <div class="relative h-44 rounded-2xl overflow-hidden border-2 border-pink-100 bg-pink-50 group-hover:shadow-md transition">
+              <img src="assets/cert-html-css-js.jpg" alt="HTML, CSS, and Javascript for Web Developers - Johns Hopkins University" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
+              <div class="absolute inset-0 bg-pink-900/10 group-hover:bg-transparent transition"></div>
+              <div class="absolute bottom-2 right-2 bg-pink-600/90 backdrop-blur-sm text-white px-2 py-0.5 rounded-full text-[10px] font-bubbly font-bold flex items-center gap-1 shadow">
+                <span>🔍 Click to View</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono font-bold text-pink-700 mb-1">
+                <span class="bg-pink-100 px-2 py-0.5 rounded-full border border-pink-300">🌸 Web Development</span>
+                <span>Dec 29, 2025</span>
+              </div>
+              <h3 class="font-bubbly font-bold text-base text-pink-900 group-hover:text-pink-600 transition leading-snug">
+                HTML, CSS & JS for Web Developers
+              </h3>
+              <p class="text-[11px] font-medium text-pink-950 mt-1">
+                Johns Hopkins University & Coursera. Front-end web development, responsive CSS frameworks, DOM events, and client-server REST data binding.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-pink-100 flex items-center justify-between text-[11px] font-bubbly font-bold text-pink-700">
+            <span>Johns Hopkins Univ.</span>
+            <a href="https://www.coursera.org/account/accomplishments/verify/CQ4LW6BOFDXX?utm_source=android&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2.5 py-0.5 bg-pink-100 hover:bg-pink-200 border border-pink-300 text-pink-900 rounded-full font-bold flex items-center gap-1 transition">
+              Verify Credential ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- CERTIFICATE 6: INTRODUCTION TO CSS3 -->
+        <div onclick="openCertModal('assets/cert-css3.jpg', 'Introduction to CSS3', 'Johns Hopkins University / Coursera • Dec 2025', 'https://www.coursera.org/account/accomplishments/verify/LPV1GZZ92QXB?utm_source=android&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course')" class="bg-white border-3 border-rose-300 rounded-3xl p-5 shadow-bubbly space-y-3 cursor-pointer kawaii-bounce transition relative group flex flex-col justify-between">
+          <div class="washi-tape washi-tape-pink"></div>
+          
+          <div class="space-y-3">
+            <div class="relative h-44 rounded-2xl overflow-hidden border-2 border-rose-100 bg-rose-50 group-hover:shadow-md transition">
+              <img src="assets/cert-css3.jpg" alt="Introduction to CSS3 - Johns Hopkins University" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
+              <div class="absolute inset-0 bg-rose-900/10 group-hover:bg-transparent transition"></div>
+              <div class="absolute bottom-2 right-2 bg-rose-600/90 backdrop-blur-sm text-white px-2 py-0.5 rounded-full text-[10px] font-bubbly font-bold flex items-center gap-1 shadow">
+                <span>🔍 Click to View</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono font-bold text-rose-700 mb-1">
+                <span class="bg-rose-100 px-2 py-0.5 rounded-full border border-rose-300">🎨 UI Styling</span>
+                <span>Dec 29, 2025</span>
+              </div>
+              <h3 class="font-bubbly font-bold text-base text-pink-900 group-hover:text-rose-600 transition leading-snug">
+                Introduction to CSS3
+              </h3>
+              <p class="text-[11px] font-medium text-pink-950 mt-1">
+                Johns Hopkins University & Coursera. Advanced cascading stylesheets, selector specificity, typography, flexbox positioning, and responsive grids.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-rose-100 flex items-center justify-between text-[11px] font-bubbly font-bold text-rose-700">
+            <span>Johns Hopkins Univ.</span>
+            <a href="https://www.coursera.org/account/accomplishments/verify/LPV1GZZ92QXB?utm_source=android&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2.5 py-0.5 bg-rose-100 hover:bg-rose-200 border border-rose-300 text-rose-900 rounded-full font-bold flex items-center gap-1 transition">
+              Verify Credential ↗
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="space-y-8">
+      <div class="text-center space-y-2">
+        <span class="font-mono text-xs font-bold text-pink-600 bg-pink-100 px-3 py-1 rounded-full border border-pink-300">🎓 ACADEMIC JOURNEY</span>
+        <h2 class="text-2xl sm:text-4xl font-bubbly font-extrabold text-pink-900">Education & Qualifications 📚🌸</h2>
+        <p class="text-sm font-medium text-pink-900 max-w-lg mx-auto">My formal academic background and qualifications in computer engineering and sciences.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- HIGHER EDUCATION: MIT ADT UNIVERSITY, LONI KALBHOR, PUNE (2025 - 2028) -->
+        <div class="bg-white border-3 border-pink-300 rounded-3xl p-6 shadow-bubbly space-y-4 relative flex flex-col justify-between kawaii-bounce transition">
+          <div class="washi-tape washi-tape-pink"></div>
+          
+          <div class="flex items-center gap-4">
+            <!-- Clear Logo Without Any Stickers -->
+            <div class="w-24 h-28 rounded-2xl overflow-hidden border-3 border-pink-300 bg-pink-50 shadow-md flex-shrink-0 flex items-center justify-center p-1.5">
+              <img src="assets/mit-adt-logo.png" alt="MIT ADT University Pune" class="w-full h-full object-contain hover:scale-105 transition duration-300" />
+            </div>
+
+            <!-- Details -->
+            <div class="space-y-1">
+              <span class="px-2.5 py-0.5 bg-pink-100 border border-pink-300 text-pink-900 rounded-full font-bubbly font-bold text-xs">
+                Bachelor of Technology (B.Tech)
+              </span>
+              <h3 class="text-base sm:text-lg font-bubbly font-extrabold text-pink-900 leading-snug">MIT ADT UNIVERSITY, LONI KALBHOR, PUNE</h3>
+              <div class="text-xs font-mono font-bold text-pink-600">Computer Science & Engineering (Cloud Computing)</div>
+              
+              <div class="text-sm font-bubbly font-bold text-pink-700 flex items-center gap-1.5 pt-0.5">
+                <span>📅 Academic Years:</span>
+                <span class="px-2.5 py-0.5 bg-pink-100 text-pink-900 rounded-lg font-mono font-bold text-xs">2025 - 2028</span>
+              </div>
+              
+              <div class="text-sm font-bubbly font-bold text-emerald-700 flex items-center gap-1.5">
+                <span>⭐ Status:</span>
+                <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-900 rounded-lg font-mono font-bold text-xs">Currently Pursuing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIPLOMA: JSPMS JAYAWANTRAO SAWANT POLYTECHNIC, HADAPSAR (2022 - 2025) -->
+        <div class="bg-white border-3 border-rose-300 rounded-3xl p-6 shadow-bubbly space-y-4 relative flex flex-col justify-between kawaii-bounce transition">
+          <div class="washi-tape washi-tape-pink"></div>
+          
+          <div class="flex items-center gap-4">
+            <!-- Clear Logo Without Any Stickers -->
+            <div class="w-24 h-28 rounded-2xl overflow-hidden border-3 border-rose-300 bg-rose-50 shadow-md flex-shrink-0 flex items-center justify-center p-1.5">
+              <img src="assets/jspm-hadapsar.png" alt="JSPMS Jayawantrao Sawant Polytechnic Hadapsar" class="w-full h-full object-contain hover:scale-105 transition duration-300" />
+            </div>
+
+            <!-- Details -->
+            <div class="space-y-1">
+              <span class="px-2.5 py-0.5 bg-rose-100 border border-rose-300 text-rose-900 rounded-full font-bubbly font-bold text-xs">
+                Computer Engineering Diploma
+              </span>
+              <h3 class="text-base sm:text-lg font-bubbly font-extrabold text-pink-900 leading-snug">JSPMS JAYAWANTRAO SAWANT POLYTECHNIC, HADAPSAR</h3>
+              <div class="text-xs font-mono font-bold text-rose-600">Computer Engineering Diploma</div>
+              
+              <div class="text-sm font-bubbly font-bold text-pink-700 flex items-center gap-1.5 pt-0.5">
+                <span>📅 Passing Years:</span>
+                <span class="px-2.5 py-0.5 bg-pink-100 text-pink-900 rounded-lg font-mono font-bold text-xs">2022 - 2025</span>
+              </div>
+              
+              <div class="text-sm font-bubbly font-bold text-emerald-700 flex items-center gap-1.5">
+                <span>⭐ Marks:</span>
+                <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-900 rounded-lg font-mono font-bold text-xs">89.40%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HIGHER SECONDARY EDUCATION: SPMM SHARADANAGAR, BARAMATI (2020 - 2022) -->
+        <div class="bg-white border-3 border-pink-300 rounded-3xl p-6 shadow-bubbly space-y-4 relative flex flex-col justify-between kawaii-bounce transition">
+          <div class="washi-tape washi-tape-pink"></div>
+          
+          <div class="flex items-center gap-4">
+            <!-- Clear Logo Without Any Stickers -->
+            <div class="w-24 h-28 rounded-2xl overflow-hidden border-3 border-pink-300 bg-pink-50 shadow-md flex-shrink-0 flex items-center justify-center p-1.5">
+              <img src="assets/spmm-baramati.jpg" alt="SPMM Sharadanagar Baramati" class="w-full h-full object-contain hover:scale-105 transition duration-300" />
+            </div>
+
+            <!-- Details -->
+            <div class="space-y-1">
+              <span class="px-2.5 py-0.5 bg-pink-100 border border-pink-300 text-pink-900 rounded-full font-bubbly font-bold text-xs">
+                Higher Secondary Certificate (HSC)
+              </span>
+              <h3 class="text-base sm:text-lg font-bubbly font-extrabold text-pink-900 leading-snug">SPMM SHARADANAGAR, BARAMATI</h3>
+              <div class="text-xs font-mono font-bold text-pink-600">Junior College (11th - 12th)</div>
+              
+              <div class="text-sm font-bubbly font-bold text-pink-700 flex items-center gap-1.5 pt-0.5">
+                <span>📅 Passing Years:</span>
+                <span class="px-2.5 py-0.5 bg-pink-100 text-pink-900 rounded-lg font-mono font-bold text-xs">2020 - 2022</span>
+              </div>
+              
+              <div class="text-sm font-bubbly font-bold text-emerald-700 flex items-center gap-1.5">
+                <span>⭐ Marks:</span>
+                <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-900 rounded-lg font-mono font-bold text-xs">67.67%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECONDARY SCHOOL EDUCATION: PJNV RAVGOAN (2020) -->
+        <div class="bg-white border-3 border-amber-300 rounded-3xl p-6 shadow-bubbly space-y-4 relative flex flex-col justify-between kawaii-bounce transition">
+          <div class="washi-tape"></div>
+          
+          <div class="flex items-center gap-4">
+            <!-- Clear Logo Without Any Stickers -->
+            <div class="w-24 h-28 rounded-2xl overflow-hidden border-3 border-amber-300 bg-amber-50 shadow-md flex-shrink-0 flex items-center justify-center p-1">
+              <img src="assets/education-2020.jpg" alt="Secondary School Education" class="w-full h-full object-cover object-top hover:scale-105 transition duration-300" />
+            </div>
+
+            <!-- Details -->
+            <div class="space-y-1">
+              <span class="px-2.5 py-0.5 bg-amber-100 border border-amber-300 text-amber-900 rounded-full font-bubbly font-bold text-xs">
+                Secondary School Certificate (SSC)
+              </span>
+              <h3 class="text-base sm:text-lg font-bubbly font-extrabold text-pink-900 leading-snug">PJNV RAVGOAN</h3>
+              <div class="text-xs font-mono font-bold text-pink-600">Class 10th (SSC)</div>
+              
+              <div class="text-sm font-bubbly font-bold text-pink-700 flex items-center gap-1.5 pt-0.5">
+                <span>📅 Passing Year:</span>
+                <span class="px-2.5 py-0.5 bg-pink-100 text-pink-900 rounded-lg font-mono font-bold text-xs">2020</span>
+              </div>
+              
+              <div class="text-sm font-bubbly font-bold text-emerald-700 flex items-center gap-1.5">
+                <span>⭐ Marks:</span>
+                <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-900 rounded-lg font-mono font-bold text-xs">89.60%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT / GUESTBOOK SECTION -->
+    <section id="contact" class="space-y-8">
+      <div class="text-center space-y-2">
+        <span class="font-mono text-xs font-bold text-pink-600 bg-pink-100 px-3 py-1 rounded-full border border-pink-300">💌 LET'S CONNECT</span>
+        <h2 class="text-2xl sm:text-4xl font-bubbly font-extrabold text-pink-900">Send Me a FEEDBACK! 📬</h2>
+        <p class="text-sm font-medium text-pink-900 max-w-md mx-auto">Have a project idea, cloud questions, or just want to say hi? Drop a message!</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Contact Form Card -->
+        <div class="bg-white border-3 border-pink-300 rounded-3xl p-6 sm:p-8 shadow-bubbly space-y-4 relative">
+          <div class="washi-tape washi-tape-pink"></div>
+          
+          <form onsubmit="handleContactSubmit(event)" class="space-y-4 font-bubbly text-xs">
+            <div>
+              <label class="block text-pink-900 font-bold mb-1">Your Cute Name *</label>
+              <input type="text" id="contactName" required placeholder="e.g. Alex" class="w-full bg-pink-50 border-2 border-pink-300 rounded-2xl px-4 py-2.5 font-bold text-pink-900 outline-none focus:ring-2 focus:ring-pink-400">
+            </div>
+
+            <div>
+              <label class="block text-pink-900 font-bold mb-1">Your Email *</label>
+              <input type="email" id="contactEmail" required placeholder="e.g. alex@example.com" class="w-full bg-pink-50 border-2 border-pink-300 rounded-2xl px-4 py-2.5 font-bold text-pink-900 outline-none focus:ring-2 focus:ring-pink-400">
+            </div>
+
+            <div>
+              <label class="block text-pink-900 font-bold mb-1">Your Feedback or Message *</label>
+              <textarea id="contactMessage" required rows="3" placeholder="Share your feedback, project suggestions, or connection request..." class="w-full bg-pink-50 border-2 border-pink-300 rounded-2xl p-4 font-bold text-pink-900 outline-none focus:ring-2 focus:ring-pink-400 resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-pink-500 to-rose-400 text-white rounded-2xl font-bubbly font-bold text-sm shadow-pop hover:scale-[1.02] active:scale-95 transition flex items-center justify-center gap-2">
+              <span>Send Feedback 💌</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Sticky Notes Pinboard (Saved Messages) -->
+        <div class="bg-amber-50/70 border-3 border-amber-300 rounded-3xl p-6 shadow-bubbly space-y-4 flex flex-col justify-between relative">
+          <div class="washi-tape"></div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b-2 border-amber-200 pb-2">
+              <h3 class="font-bubbly font-bold text-amber-900 text-base flex items-center gap-1.5">
+                <span>📌 Cute Feedback Pinboard</span>
+              </h3>
+              <span class="text-[10px] font-mono text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">Interactive Notes</span>
+            </div>
+
+            <div id="guestbookContainer" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+              <!-- Default welcome note -->
+              <div class="bg-white border-2 border-pink-200 p-3.5 rounded-2xl shadow-sm text-xs space-y-1">
+                <div class="flex justify-between items-start font-bubbly font-bold text-pink-900">
+                  <div>
+                    <span>🌸 Samruddhi (Host)</span>
+                    <span class="block text-[10px] font-mono text-pink-600 font-medium">✉️ samruddhib111@gmail.com</span>
+                  </div>
+                  <span class="text-[10px] text-pink-500">Welcome!</span>
+                </div>
+                <p class="text-pink-950 font-medium mt-1 leading-relaxed">Thank you for visiting my cute portfolio! Feel free to leave your feedback or connect on LinkedIn/GitHub! ✨</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-3.5 rounded-2xl border-2 border-pink-200 text-center font-bubbly text-xs text-pink-900 space-y-1">
+            <div>
+              <span>Direct Email: </span>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=samruddhib111@gmail.com&su=Hello%20Samruddhi!" target="_blank" rel="noopener noreferrer" onclick="openDirectEmail(event)" class="font-bold text-pink-600 hover:underline cursor-pointer">samruddhib111@gmail.com 💌</a>
+            </div>
+            <div class="text-[10px] text-pink-500">
+              <a href="mailto:samruddhib111@gmail.com?subject=Hello%20Samruddhi!" class="hover:underline">Click to open in Desktop Mail App (Outlook/Apple Mail)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CERTIFICATE LIGHTBOX MODAL -->
+  <div id="certModal" class="fixed inset-0 bg-pink-950/70 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="bg-white border-4 border-pink-400 p-5 sm:p-7 rounded-3xl max-w-2xl w-full space-y-4 shadow-2xl relative max-h-[95vh] overflow-y-auto">
+      <button onclick="closeCertModal()" class="absolute top-4 right-4 text-pink-700 font-bubbly font-bold text-xl hover:scale-125 transition">✕</button>
+
+      <div class="text-center space-y-1 pr-6">
+        <h3 id="certModalTitle" class="text-base sm:text-lg font-bubbly font-extrabold text-pink-900 leading-snug">Certificate Title</h3>
+        <p id="certModalIssuer" class="text-xs font-mono font-bold text-pink-600">Issuer & Date</p>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border-2 border-pink-200 bg-pink-50 p-1 flex items-center justify-center">
+        <img id="certModalImg" src="" alt="Certificate Preview" class="w-full max-h-[60vh] object-contain rounded-xl shadow-inner" />
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <a id="certModalDownload" href="" target="_blank" class="flex-1 min-w-[130px] py-2.5 bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 text-white rounded-2xl font-bubbly font-bold text-xs shadow-pop-sm transition text-center flex items-center justify-center gap-1.5">
+          <span>🔍 Open Full Size</span>
+        </a>
+        <a id="certModalVerify" href="" target="_blank" rel="noopener noreferrer" class="hidden flex-1 min-w-[160px] py-2.5 bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white rounded-2xl font-bubbly font-bold text-xs shadow-pop-sm transition text-center flex items-center justify-center gap-1.5">
+          <span>🎓 Verify on Coursera ↗</span>
+        </a>
+        <button onclick="closeCertModal()" class="flex-1 min-w-[110px] py-2.5 bg-pink-100 text-pink-800 rounded-2xl font-bubbly font-bold text-xs hover:bg-pink-200 transition">
+          Close Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUTE FLOATING TOAST NOTIFICATION -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-white/95 backdrop-blur-md border-3 border-pink-400 text-pink-900 px-5 py-3 rounded-2xl shadow-bubbly font-bubbly text-xs font-bold flex items-center gap-2">
+      <span id="toastMessage">🌸 Opening your email! 💌</span>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE KAWAII COMPANION MASCOT (Bottom Left) -->
+  <div id="kawaiiCompanion" class="fixed bottom-5 left-5 z-40 flex items-end gap-2 pointer-events-auto">
+    <!-- Clickable Companion Character -->
+    <button onclick="interactCompanion()" class="relative group focus:outline-none transition-transform active:scale-95" title="Click me for cute magic! 🌸">
+      <div class="companion-bob bg-gradient-to-tr from-pink-200 via-rose-100 to-amber-100 border-3 border-pink-400 p-2.5 rounded-full shadow-bubbly hover:scale-110 transition flex items-center justify-center cursor-pointer">
+        <span class="text-3xl drop-shadow-sm select-none">☁️</span>
+        <!-- Ribbon sticker -->
+        <span class="absolute -top-1 -right-1 text-sm animate-wiggle">🎀</span>
+      </div>
+    </button>
+
+    <!-- Speech Bubble -->
+    <div id="companionBubble" onclick="interactCompanion()" class="bg-white/95 backdrop-blur-md border-2 border-pink-300 px-3.5 py-1.5 rounded-2xl shadow-pop-sm font-bubbly text-xs font-bold text-pink-900 cursor-pointer hover:bg-pink-50 transition max-w-[200px] sm:max-w-xs animate-float-slow">
+      <span id="companionText">Hi! I'm Kumo-chan, Samruddhi's cloud helper! Click me! 🌸✨</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="mt-20 border-t-3 border-pink-200 bg-white/70 backdrop-blur-md py-6 text-center text-xs font-bubbly text-pink-800">
+    <div class="flex items-center justify-center gap-4 text-xs font-semibold text-pink-700">
+      <a href="https://github.com/SamruddhiBarade" target="_blank" rel="noopener noreferrer" class="hover:text-pink-900 hover:underline">GitHub</a>
+      <span>•</span>
+      <a href="https://www.linkedin.com/in/samruddhi-barade-b34b85290" target="_blank" rel="noopener noreferrer" class="hover:text-pink-900 hover:underline">LinkedIn</a>
+      <span>•</span>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=samruddhib111@gmail.com&su=Hello%20Samruddhi!" target="_blank" rel="noopener noreferrer" onclick="openDirectEmail(event)" class="hover:text-pink-900 hover:underline cursor-pointer">samruddhib111@gmail.com</a>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC (Interactive sounds, Cloud Deployer, Guestbook) -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // ------------------------------------------------------------------
+    // CUTE AUDIO SYNTHESIZER (Web Audio API - Pure synthesized cute pops!)
+    // ------------------------------------------------------------------
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playCutePop(freq = 600, type = 'sine') {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.5, audioCtx.currentTime + 0.08);
+
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.12);
+      } catch (e) {}
+    }
+
+    function toggleCuteSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').innerText = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundText').innerText = soundEnabled ? 'Cute Sounds: ON' : 'Cute Sounds: OFF';
+      if (soundEnabled) playCutePop(750);
+    }
+
+    // Attach cute sound to all buttons & links
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('button, a, select');
+      if (target) playCutePop(550 + Math.random() * 200);
+    });
+
+    // ------------------------------------------------------------------
+    // CONFETTI BURST
+    // ------------------------------------------------------------------
+    function triggerConfetti() {
+      playCutePop(900, 'triangle');
+      confetti({
+        particleCount: 80,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ['#ff7597', '#f472b6', '#a855f7', '#fef08a', '#93c5fd']
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // MOBILE MENU
+    // ------------------------------------------------------------------
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+
+
+    // ------------------------------------------------------------------
+    // GUESTBOOK / CONTACT FORM LOCALSTORAGE
+    // ------------------------------------------------------------------
+    function loadGuestbook() {
+      const saved = localStorage.getItem('samruddhi_guestbook');
+      if (saved) {
+        try {
+          const notes = JSON.parse(saved);
+          const container = document.getElementById('guestbookContainer');
+          notes.forEach(n => {
+            const el = document.createElement('div');
+            el.className = "bg-white border-2 border-pink-200 p-3.5 rounded-2xl shadow-sm text-xs space-y-1";
+            el.innerHTML = `
+              <div class="flex justify-between items-start font-bubbly font-bold text-pink-900">
+                <div>
+                  <span class="text-sm">🎀 ${escapeHtml(n.name)}</span>
+                  ${n.email ? `<span class="block text-[10px] font-mono text-pink-600 font-semibold">✉️ ${escapeHtml(n.email)}</span>` : ''}
+                </div>
+                <span class="text-[10px] text-pink-500 font-mono">${escapeHtml(n.time)}</span>
+              </div>
+              <p class="text-pink-950 font-medium mt-1 leading-relaxed">${escapeHtml(n.message)}</p>
+            `;
+            container.appendChild(el);
+          });
+        } catch(e) {}
+      }
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+      if (!name || !message) return;
+
+      const newNote = {
+        name,
+        email,
+        message,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+
+      // Save to localStorage
+      const existing = JSON.parse(localStorage.getItem('samruddhi_guestbook') || '[]');
+      existing.unshift(newNote);
+      localStorage.setItem('samruddhi_guestbook', JSON.stringify(existing.slice(0, 10)));
+
+      // Add directly to UI
+      const container = document.getElementById('guestbookContainer');
+      const el = document.createElement('div');
+      el.className = "bg-white border-2 border-rose-300 p-3.5 rounded-2xl shadow-pop-sm text-xs space-y-1 animate-float";
+      el.innerHTML = `
+        <div class="flex justify-between items-start font-bubbly font-bold text-pink-900">
+          <div>
+            <span class="text-sm">🎀 ${escapeHtml(newNote.name)}</span>
+            ${newNote.email ? `<span class="block text-[10px] font-mono text-rose-600 font-semibold">✉️ ${escapeHtml(newNote.email)}</span>` : ''}
+          </div>
+          <span class="text-[10px] text-rose-500 font-mono">Just Now!</span>
+        </div>
+        <p class="text-pink-950 font-medium mt-1 leading-relaxed">${escapeHtml(newNote.message)}</p>
+      `;
+      container.insertBefore(el, container.firstChild);
+
+      // Reset form & celebrate
+      e.target.reset();
+      triggerConfetti();
+      alert(`💌 Aww, thank you ${name}! Your feedback note with email has been posted on the pinboard!`);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    
+    // ------------------------------------------------------------------
+    // AVATAR VIEW TOGGLE (Real Photo <-> Cute Cartoon Mascot)
+    // ------------------------------------------------------------------
+    let showingRealPhoto = true;
+    function toggleAvatarView() {
+      showingRealPhoto = !showingRealPhoto;
+      const realPhotoEl = document.getElementById('avatarRealPhoto');
+      const mascotEl = document.getElementById('avatarMascot');
+      const label = document.getElementById('avatarToggleLabel');
+
+      if (showingRealPhoto) {
+        realPhotoEl.classList.remove('hidden');
+        mascotEl.classList.add('hidden');
+        label.innerText = 'Switch to Cartoon 🎨';
+      } else {
+        realPhotoEl.classList.add('hidden');
+        mascotEl.classList.remove('hidden');
+        label.innerText = 'Switch to Real Photo 📷';
+      }
+      playCutePop(650);
+    }
+
+    // ------------------------------------------------------------------
+    // CERTIFICATE MODAL
+    // ------------------------------------------------------------------
+    function openCertModal(imgSrc, title, issuer, verifyUrl = null) {
+      document.getElementById('certModalImg').src = imgSrc;
+      document.getElementById('certModalTitle').innerText = title;
+      document.getElementById('certModalIssuer').innerText = issuer;
+      document.getElementById('certModalDownload').href = imgSrc;
+
+      const verifyBtn = document.getElementById('certModalVerify');
+      if (verifyBtn) {
+        if (verifyUrl) {
+          verifyBtn.href = verifyUrl;
+          verifyBtn.classList.remove('hidden');
+        } else {
+          verifyBtn.classList.add('hidden');
+        }
+      }
+
+      const modal = document.getElementById('certModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      playCutePop(720);
+    }
+
+    function closeCertModal() {
+      const modal = document.getElementById('certModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ------------------------------------------------------------------
+    // DIRECT EMAIL OPENER & COPIER (Guaranteed to open!)
+    // ------------------------------------------------------------------
+    function openDirectEmail(e) {
+      const email = 'samruddhib111@gmail.com';
+      try {
+        navigator.clipboard.writeText(email);
+      } catch(err) {}
+
+      showToast('🌸 Opening Gmail to samruddhib111@gmail.com! (Copied too!) 💌');
+      playCutePop(800, 'triangle');
+
+      // If called from an <a> tag that already has target="_blank", let the native link click handle it!
+      // Otherwise, open synchronously
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=Hello%20Samruddhi!`;
+      if (!e || !e.target || e.target.tagName !== 'A') {
+        window.open(gmailUrl, '_blank');
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // TOAST NOTIFICATIONS
+    // ------------------------------------------------------------------
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const text = document.getElementById('toastMessage');
+      if (!toast || !text) return;
+      text.innerText = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      }, 3500);
+    }
+
+    // ------------------------------------------------------------------
+    // DYNAMIC TYPEWRITER ANIMATION (HERO TAGLINE)
+    // ------------------------------------------------------------------
+    const typewriterPhrases = [
+      "Cloud Computing Specialist ☁️",
+      "AWS & Kubernetes Explorer 🚀",
+      "Creative Web Designer 🌸",
+      "Systems Architecture Enthusiast ⚙️",
+      "Always Curious & Learning! ✨"
+    ];
+    let phraseIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    function typeEffect() {
+      const el = document.getElementById('typewriterText');
+      if (!el) return;
+      const currentPhrase = typewriterPhrases[phraseIdx];
+      
+      if (isDeleting) {
+        el.innerText = currentPhrase.substring(0, charIdx - 1);
+        charIdx--;
+      } else {
+        el.innerText = currentPhrase.substring(0, charIdx + 1);
+        charIdx++;
+      }
+
+      let speed = isDeleting ? 35 : 75;
+
+      if (!isDeleting && charIdx === currentPhrase.length) {
+        speed = 1800; // Pause at end of phrase
+        isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        phraseIdx = (phraseIdx + 1) % typewriterPhrases.length;
+        speed = 400; // Pause before typing new phrase
+      }
+
+      setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+
+    // ------------------------------------------------------------------
+    // CURSOR FAIRY DUST / SPARKLE TRAIL
+    // ------------------------------------------------------------------
+    let lastSparkle = 0;
+    document.addEventListener('mousemove', (e) => {
+      const now = Date.now();
+      if (now - lastSparkle < 50) return; // 50ms throttle (60fps friendly)
+      lastSparkle = now;
+
+      const particles = ['✨', '🌸', '💖', '⭐', '☁️', '🍬'];
+      const symbol = particles[Math.floor(Math.random() * particles.length)];
+      
+      const span = document.createElement('span');
+      span.className = 'sparkle-trail';
+      span.innerText = symbol;
+      span.style.left = (e.clientX - 8 + (Math.random() * 16 - 8)) + 'px';
+      span.style.top = (e.clientY - 8 + (Math.random() * 16 - 8)) + 'px';
+      span.style.fontSize = (11 + Math.random() * 8) + 'px';
+      document.body.appendChild(span);
+
+      requestAnimationFrame(() => {
+        span.style.transform = `translateY(${18 + Math.random() * 25}px) scale(0)`;
+        span.style.opacity = '0';
+      });
+
+      setTimeout(() => span.remove(), 800);
+    });
+
+    // ------------------------------------------------------------------
+    // CLICK HEART RIPPLE
+    // ------------------------------------------------------------------
+    document.addEventListener('click', (e) => {
+      // Don't trigger if clicked inside input
+      if (e.target.closest('input, textarea')) return;
+      const ripple = document.createElement('div');
+      ripple.className = 'click-heart-ripple';
+      ripple.innerText = ['💖', '✨', '🌸', '🎀'][Math.floor(Math.random() * 4)];
+      ripple.style.left = e.clientX + 'px';
+      ripple.style.top = e.clientY + 'px';
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 700);
+    });
+
+    // ------------------------------------------------------------------
+    // INTERACTIVE COMPANION MASCOT (Kumo-chan)
+    // ------------------------------------------------------------------
+    const companionQuotes = [
+      "Samruddhi Barade • Cloud Engineer! ☁️✨",
+      "AWS + Docker + Kubernetes = Magic! 🚀",
+      "Check out the OS Virtual Lab simulator! 💻",
+      "Farmer-Worker Portal supports rural communities! 🌾💖",
+      "All certificates are verified on Coursera! 📜🎓",
+      "Always curious, always learning! 🌟",
+      "You are wonderful! Have a magical day! 🌸🎀"
+    ];
+    let quoteIdx = 0;
+    function interactCompanion() {
+      quoteIdx = (quoteIdx + 1) % companionQuotes.length;
+      const textEl = document.getElementById('companionText');
+      if (textEl) {
+        textEl.innerText = companionQuotes[quoteIdx];
+      }
+      playCutePop(900, 'triangle');
+      triggerConfetti();
+    }
+
+    loadGuestbook();
+  </script>
+</body>
+</html>
